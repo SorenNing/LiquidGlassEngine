@@ -1,0 +1,33 @@
+name: Build LiquidGlassEngine
+on:
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: Architecture
+        type: choice
+        default: both
+        options: [both, arm64, arm64e]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure native Debian packaging tools
+        run: command -v dpkg-deb >/dev/null || brew install dpkg
+      - name: Run static checks and C++/packaging regressions
+        run: python3 tools/check.py
+      - name: Build, strict-verify and package
+        run: python3 tools/build.py --arch '${{ inputs.arch }}'
+      - name: Inspect built packages with dpkg-deb
+        run: |
+          for deb in dist/*.deb; do
+            dpkg-deb -I "$deb"
+            dpkg-deb -c "$deb"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LiquidGlassEngine-build
+          path: dist/*
+          if-no-files-found: error

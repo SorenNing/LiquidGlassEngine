@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>LGE.Enabled</key>
+	<true/>
+	<key>LGE.PerformanceTier</key>
+	<integer>1</integer>
+	<key>LGE.Clarity</key>
+	<real>55.0</real>
+	<key>LGE.Refraction</key>
+	<real>2.4</real>
+	<key>LGE.Dispersion.Enabled</key>
+	<true/>
+	<key>LGE.DispersionStrength</key>
+	<real>1.2</real>
+	<key>LGE.RimGlow</key>
+	<real>100.0</real>
+	<key>LGE.RimShade</key>
+	<real>100.0</real>
+	<key>LGE.DebugLog</key>
+	<false/>
+</dict>
+</plist>

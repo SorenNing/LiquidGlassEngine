@@ -1,0 +1,9 @@
+Package: com.ning.liquidglass.engine
+Name: 液态玻璃引擎
+Version: 1.0.0
+Architecture: iphoneos-arm64e
+Maintainer: Ning
+Author: Ning
+Section: System
+Depends: mobilesubstrate, preferenceloader
+Description: 独立低功耗 iOS backboardd 实时 Metal 液态玻璃渲染引擎（支持零拷贝解析圆角/胶囊、紧致 0.5x SDF 异形轮廓、GPU 融合亮暗边与多槽位共存），供时钟、Dock、通知、底栏等插件统一调用。
